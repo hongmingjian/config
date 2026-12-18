@@ -4,10 +4,12 @@
 #
 .git/
 .svn/
-__pycache__/
 .cache/
 .matplotlib/
 .jupyter/
+__pycache__/
+.vs/
+.Trash/
 
 #
 # Files
