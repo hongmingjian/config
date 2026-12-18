@@ -29,6 +29,10 @@
     (progn
       (tool-bar-mode 1)
       (scroll-bar-mode 1)
+      (setq frame-title-format
+            '((:eval (if (buffer-file-name)
+                         (abbreviate-file-name (buffer-file-name))
+                       "%b"))))
       )
   (progn
     (xterm-mouse-mode 1)
@@ -180,6 +184,8 @@
           (evil-paste-after 1 ?+))
       (insert (shell-command-to-string "/usr/bin/pbpaste"))))
 
+  (evil-define-key 'normal 'global (kbd "C-g") #'evil-show-file-info)
+
   (evil-set-leader '(normal visual) (kbd "SPC"))
 
   (evil-define-key '(normal visual) 'global
@@ -211,7 +217,7 @@
                           (and (consp contact) (car contact))
                           "unknown"))
            (remote    (plist-get contact :remote))
-           (ip        (or (and remote (
+           (ip        (or (and remote (format-network-address remote t))
                           (let ((addrs (ignore-errors (network-lookup-address-info host 'ipv4))))
                             (and addrs (format-network-address (car addrs) t)))
                           "unknown"))
