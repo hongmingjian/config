@@ -43,7 +43,6 @@ set rtp+=$HOME/.vim/bundle/Vundle.vim
 call vundle#begin()
 Plugin 'VundleVim/Vundle.vim'
 Plugin 'tpope/vim-fugitive'
-Plugin 'gergap/vim-ollama'
 Plugin 'thirtythreeforty/lessspace.vim'
 Plugin 'vim-airline/vim-airline'
 Plugin 'junegunn/fzf', { 'do': { -> fz#install() } }
@@ -53,6 +52,7 @@ Plugin 'thinca/vim-localrc'
 Plugin 'mhinz/vim-signify' ", { 'tag': 'legacy' }
 Plugin 'Yggdroot/indentLine'
 Plugin 'kovisoft/slimv'
+Plugin 'ggml-org/llama.vim'
 call vundle#end()
 filetype plugin indent on
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -172,16 +172,13 @@ nnoremap <silent> <leader><space> :Files<CR>
 nnoremap <silent> <leader>/ :Rg<CR>
 nnoremap <silent> <leader>h :History<CR>
 
-" config vim-ollama
-let g:ollama_model      = 'qwen2.5-coder:1.5b-base' " code completion model
-let g:ollama_edit_model = 'llama3.2:3b'
-let g:ollama_chat_model = 'llama3.2:3b'
-
-"nnoremap <leader>c :OllamaChat<CR>
-"vnoremap <leader>e :OllamaEdit<CR>
-let g:ollama_debounce_time = 0
-" <C-j> == <Char-10>
-inoremap <Char-10> <Plug>(ollama-trigger-completion)
+" config llama
+let g:llama_config = {
+	\ 'endpoint_fim': 'http://127.0.0.1:8080/infill',
+	\ 'endpoint_inst': 'http://127.0.0.1:8081/v1/chat/completions',
+	\ 'auto_fim': v:false,
+	\ 'show_info': 2,
+	\ }
 
 " config tagbar
 map <F12> :TagbarToggle<CR>
