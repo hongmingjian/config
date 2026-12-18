@@ -111,7 +111,8 @@ map <C-K> :bfirst<CR>
 map <C-J> :blast<CR>
 map <C-H> :bprevious<CR>
 map <C-L> :bnext<CR>
-map <C-W> :bdelete<CR>
+"map <C-W> :bdelete<CR>
+
 nnoremap <leader>b :buffers<CR>:buffer<Space>
 
 " Fold/Unfold
@@ -199,10 +200,11 @@ set signcolumn=yes
 "set updatetime=1000
 
 " config Slimv
-let g:slimv_repl_split=0
+let g:slimv_repl_split=2
+let g:slimv_repl_split_size=15
 let g:paredit_mode=0             " Disable auto insert of matched characters
 let g:slimv_clhs_root="file://$HOME/Sourcery/quicklisp/dists/quicklisp/software/clhs-0.6.3/HyperSpec-7-0/HyperSpec/Body/"
-let g:swank_host='win7x86.local'
+let g:swank_host='win7.local'
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 if has("autocmd")
