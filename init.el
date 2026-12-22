@@ -41,6 +41,35 @@
                 (modify-syntax-entry ?_ "w" st)
                 (set-syntax-table st)))))
 
+(defun my/find-window-owning-tab (target-buf)
+  (let ((found-win nil))
+    (walk-windows
+     (lambda (win)
+       (when (eq (window-buffer win) target-buf)
+         (setq found-win win)))
+     'no-minibuf t)
+    (unless found-win
+      (walk-windows
+       (lambda (win)
+         (when (and (not found-win)
+                    (fboundp 'tab-line-tabs-window-buffers)
+                    (memq target-buf (with-selected-window win
+                                       (tab-line-tabs-window-buffers))))
+           (setq found-win win)))
+       'no-minibuf t))
+    found-win))
+(defun my/switch-buffer-respect-tabs (orig-fun buffer-or-name &rest args)
+  (let* ((buf (and buffer-or-name (get-buffer buffer-or-name)))
+         (owner-win (and buf (my/find-window-owning-tab buf))))
+    (if owner-win
+        (progn
+          (select-frame-set-input-focus (window-frame owner-win))
+          (select-window owner-win)
+          (unless (eq (window-buffer owner-win) buf)
+            (set-window-buffer owner-win buf)))
+      (apply orig-fun buffer-or-name args))))
+(advice-add 'switch-to-buffer :around #'my/switch-buffer-respect-tabs)
+(advice-add 'pop-to-buffer-same-window :around #'my/switch-buffer-respect-tabs)
 
 (setq tab-line-close-tab-function 'kill-buffer
       tab-line-new-button-show t)
